@@ -18,6 +18,12 @@ This command is strictly for **planning**. Do NOT write any code - no file edits
 4. **Task tracking** — Use the `update_task` tool to show progress through multi-step commands.
 5. **Project conventions** — Check for CLAUDE.md, AGENTS.md, and CONTRIBUTING.md before planning.
 
+## Specific Rules
+
+- **Planned Tests Should Test Behavior, Not Implementation** - Test cases must be written from the caller/user perspective. This means testing public functions, endpoints, APIs, etc. _Never_ test the internals of an abstraction layer.
+- **No Test Case Duplication** - Do not write tests that duplicate existing tests. If a test already exists for a behavior, do not write another one.
+- **Test Cases Should be for Behavior of the Specific Abstraction Layer** - Each test case must be for the specific abstraction layer. Don't plan for a test that tests an underlying abstraction layer's behavior. For example, don't test a service layer's behavior through an API view test.
+
 ## Step 1: Set up task tracking
 
 - title: "read", description: "Read issue and context" <-- start here
