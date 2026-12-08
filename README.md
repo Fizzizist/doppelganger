@@ -1,6 +1,6 @@
 # Doppelganger
 
-![logo](./assets/doppelganger.png)
+![logo](./assets/doppelganger.jpeg)
 
 ## Use Cases
 Why would anyone in their right mind use this thing?
