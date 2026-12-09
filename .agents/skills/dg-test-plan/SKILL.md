@@ -29,6 +29,8 @@ This command is strictly for **planning**. Do NOT write any code - no file edits
 - title: "read", description: "Read issue and context" <-- start here
 - title: "explore", description: "Explore codebase"
 - title: "test plan", description: "Draft test plan"
+- title: "assess", description: "Independent assessment of plan"
+- title: "user-feedback", description: "Iterate on plan with user feedback"
 - title: "branch", description: "Create branch and write dg branch"
 
 ## Step 2: Read the issue
@@ -69,11 +71,33 @@ Draft a test plan for each abstraction layer of the program:
 - An LOC estimate should be given for each layer including totals for test LOC and implementation LOC.
     - If estimated implementation LOC is greater that 500, suggest to the user that this task should be broken up.
 
-Present the plan to the user. Discuss and revise if they have feedback.
+Update task: plan → completed, assess → in_progress.
 
-Update task: plan → completed, branch → in_progress.
+## Step 6: Independent assessment
 
-## Step 6: Create branch and draft PR
+Launch the `independent-assessor` subagent (MD file available in .agents/skills/dg-test-plan/). Give the agent the path, _don't read the MD file yourself_.
+
+Provide the assessor with:
+- The full drafted test plan
+- The branch context (title, body, comments)
+- Instructions to **read the actual code** for each layer and verify independently
+
+The assessor classifies each finding as:
+- **Genuine Behavioral Change** — Sound behavior.
+- **Implementation Detail** — Not an actual behavior.
+- **Wrong Abstraction** — Sound behavior, but testing at the wrong abstraction layer.
+
+Based on the assessor's classifications, modify your test plan draft accordingly.
+
+Update task: assess → completed, user-feedback → in_progress.
+
+## Step 7: User feedback
+
+After assessment is complete, present your drafted plan to the user. Iterate on the plan with any feedback from the user until they are satisfied, and approve it. Once approved, move to the next step.
+
+Update task: user-feedback -> completed, branch → in_progress.
+
+## Step 8: Create branch and draft PR
 
 ```bash
 # Derive branch name from issue
